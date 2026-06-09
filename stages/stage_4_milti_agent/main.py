@@ -361,3 +361,9 @@ async def main():
 if __name__ == "__main__":
     load_dotenv()
     asyncio.run(main())
+  
+
+
+
+from IPython.display import Image, display
+display(Image(graph.get_graph().draw_mermaid_png()))

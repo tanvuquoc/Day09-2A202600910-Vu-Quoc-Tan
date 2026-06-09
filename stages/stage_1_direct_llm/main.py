@@ -17,9 +17,22 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from common.llm import get_llm
+import os
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 
-QUESTION = "What are the legal consequences if a company breaches a non-disclosure agreement?"
+load_dotenv()
+
+def get_llm() -> ChatOpenAI:
+    """Return a ChatOpenAI client pointed at OpenRouter."""
+    return ChatOpenAI(
+        model=os.getenv("OPENROUTER_MODEL", "google/gemma-4-31b-it:free"),
+        openai_api_key=os.getenv("OPENROUTER_API_KEY"),
+        openai_api_base="https://openrouter.ai/api/v1",
+        temperature=0.3,
+    )
+
+QUESTION = "Nếu như kế toán của công ty A đã ghi nhận doanh thu 1 tỷ đồng từ hợp đồng với công ty B, nhưng sau đó phát hiện ra rằng hợp đồng này có điều khoản bất hợp pháp và không thể thực thi, thì kế toán nên xử lý như thế nào trong sổ sách kế toán của công ty A?"
 
 
 async def main():
